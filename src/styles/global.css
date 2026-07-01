@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Unbounded', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Permanent dark mode */
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --text-primary: #f0f0f0;
+  --text-secondary: #cbd5e0;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --header-bg: rgba(10, 10, 10, 0.95);
+  --gradient-start: #667eea;
+  --gradient-end: #764ba2;
+  --container-padding: 2rem;
+  --section-margin: 5rem;
+  --section-padding: 2rem 0;
+  --scroll-margin: 80px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 10px;
+}
+
+/* Main content container */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6rem var(--container-padding) 2rem;
+  width: 100%;
+}
+
+/* Global Section Styles */
+.section {
+  margin-bottom: var(--section-margin);
+  padding: var(--section-padding);
+  scroll-margin-top: var(--scroll-margin);
+}
+.section-title {
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+  border-radius: 2px;
+}
+
+/* 3D Tilt and Motion Effects for Cards */
+.experience-card, .skill-tag, .cert-item, .connect-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.experience-card:hover, .skill-tag:hover, .cert-item:hover, .connect-card:hover {
+  transform: translateY(-5px) rotateX(3deg) rotateY(3deg);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Parallax background circles */
+.parallax-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  animation: float 20s infinite ease-in-out;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-30px) translateX(20px); }
+  66% { transform: translateY(30px) translateX(-20px); }
+}
+
+/* 3D Background container – dark gradient overlay */
+.three-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+.three-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+}
+
+/* ===== PREVENT HORIZONTAL SCROLLING ===== */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure all grids and containers stay inside viewport */
+.main-content,
+.section,
+.cert-grid,
+.articles-grid,
+.experience-list,
+.skills-container,
+.connect-links,
+.contact-info {
+  overflow-x: hidden;
+  word-wrap: break-word;
+}
+
+/* Force images to never exceed container width */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 1rem;
+    --section-margin: 2rem;
+    --section-padding: 0.8rem 0;
+    --scroll-margin: 65px;
+  }
+  .main-content {
+    padding-top: 6.5rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+  .section-title {
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+    word-break: break-word;
+  }
+  .section-title::after {
+    bottom: -6px;
+    height: 3px;
+  }
+  .experience-card:hover, .skill-tag:hover, .cert-item:hover, .connect-card:hover {
+    transform: translateY(-2px) rotateX(1deg) rotateY(1deg);
+  }
+  .cert-grid, .articles-grid {
+    gap: 1rem;
+  }
+  .hero-content h1 {
+    font-size: 1.8rem;
+    word-break: break-word;
+  }
+  .designation {
+    font-size: 1rem;
+    word-break: break-word;
+  }
+  .hero-description,
+  .about-content,
+  .experience-card p,
+  .cert-text {
+    word-break: break-word;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  :root {
+    --container-padding: 1.5rem;
+    --section-margin: 3rem;
+    --section-padding: 1rem 0;
+    --scroll-margin: 70px;
+  }
+  .main-content {
+    padding-top: 7rem;
+  }
+  .section-title {
+    font-size: 1.9rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --container-padding: 2rem;
+    --section-margin: 4rem;
+    --scroll-margin: 75px;
+  }
+  .main-content {
+    max-width: 1100px;
+  }
+  .section-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .main-content {
+    max-width: 1140px;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1440px) {
+  .main-content {
+    max-width: 1200px;
+  }
+}
+
+@media (min-width: 1441px) and (max-width: 1920px) {
+  .main-content {
+    max-width: 1400px;
+    padding: 6rem 2.5rem 2rem;
+  }
+  .section-title {
+    font-size: 2.7rem;
+  }
+}
+
+@media (min-width: 1921px) {
+  .main-content {
+    max-width: 1800px;
+    padding: 6rem 3rem 2rem;
+  }
+  .section-title {
+    font-size: 3rem;
+  }
+}
